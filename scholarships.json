@@ -51,7 +51,26 @@
       "Not every public university participates.",
       "Financial need is assessed by the university; there is no universal income cutoff on the general HEC criteria page.",
       "The website should not treat this preliminary match as an award guarantee."
-    ]
+    ],
+    "institution_categories": [
+      "Public"
+    ],
+    "field_rule": {
+      "mode": "any"
+    },
+    "verification_status": "partially_verified",
+    "manual_checks": [
+      {
+        "text": "Confirm with your university's Financial Aid Office that it is an HEC-selected participating public-sector institution.",
+        "critical": true
+      },
+      {
+        "text": "Self-finance admission is not eligible.",
+        "critical": false
+      }
+    ],
+    "last_verified": "2026-12-19",
+    "last_updated": "2026-12-20"
   },
   {
     "id": "china_government_scholarship_2027_28",
@@ -108,7 +127,33 @@
       "The deadline is close; always re-check the HEC page for extensions or changes.",
       "Do not confuse HEC Type-A nomination with direct Type-B applications.",
       "Age, language and programme requirements vary by level and university."
-    ]
+    ],
+    "institution_categories": [
+      "Any"
+    ],
+    "field_rule": {
+      "mode": "any"
+    },
+    "verification_status": "verified",
+    "manual_checks": [
+      {
+        "text": "Pakistani applicants apply through HEC Type-A nomination; Type-B (direct) applications follow a separate process.",
+        "critical": false
+      },
+      {
+        "text": "Age, language and programme requirements vary by degree level and host university.",
+        "critical": false
+      },
+      {
+        "text": "Undergraduate applicants must take the China Scholastic Competency Assessment (CSCA).",
+        "critical": false,
+        "levels": [
+          "Undergraduate"
+        ]
+      }
+    ],
+    "last_verified": "2026-12-19",
+    "last_updated": "2026-12-20"
   },
   {
     "id": "usefp_fulbright_2027",
@@ -161,7 +206,34 @@
       "This record is for graduate study only.",
       "The next cycle deadline is not yet confirmed in this record.",
       "TOEFL is described by USEFP as required for selected candidates, not a universal initial application gate."
-    ]
+    ],
+    "institution_categories": [
+      "Any"
+    ],
+    "field_rule": {
+      "mode": "exclude",
+      "categories": [
+        "Medicine"
+      ]
+    },
+    "verification_status": "verified",
+    "manual_checks": [
+      {
+        "text": "Master's requires 16 years of formal education and PhD requires 18; check your degree history against USEFP's rule.",
+        "critical": true
+      },
+      {
+        "text": "USEFP states a minimum GRE General score of 145 in each section; check your scores.",
+        "critical": true,
+        "requires_profile": "has_gre"
+      },
+      {
+        "text": "TOEFL may be required for selected candidates; it is not described as a universal first-stage requirement.",
+        "critical": false
+      }
+    ],
+    "last_verified": "2026-12-19",
+    "last_updated": "2026-12-20"
   },
   {
     "id": "daad_stem_masters_2027",
@@ -218,7 +290,36 @@
       "Pakistan eligibility must be confirmed in the DAAD country selector/database before applying.",
       "Language requirements depend on the selected Master's programme.",
       "Deadline not inferred or fabricated."
-    ]
+    ],
+    "institution_categories": [
+      "Any"
+    ],
+    "field_rule": {
+      "mode": "include",
+      "categories": [
+        "Computer Science",
+        "Engineering",
+        "Natural Sciences",
+        "Mathematics"
+      ]
+    },
+    "verification_status": "partially_verified",
+    "manual_checks": [
+      {
+        "text": "Confirm Pakistan eligibility in DAAD's country selector/database before applying.",
+        "critical": true
+      },
+      {
+        "text": "You need a first degree recognised in Germany by the application deadline, and must not already hold a Master's degree.",
+        "critical": true
+      },
+      {
+        "text": "The Master's must be full-time, on campus and tuition-free; language requirements depend on the chosen programme.",
+        "critical": false
+      }
+    ],
+    "last_verified": "2026-12-19",
+    "last_updated": "2026-12-20"
   },
   {
     "id": "peef_masters_2025_26",
@@ -272,7 +373,27 @@
       "Do not present 2025–26 criteria as current until PEEF publishes the new cycle.",
       "The income threshold and eligible pass years are cycle-specific.",
       "PEEF has multiple schemes; this record covers only the Master's Level 2025–26 form."
-    ]
+    ],
+    "institution_categories": [
+      "Partner"
+    ],
+    "field_rule": {
+      "mode": "any"
+    },
+    "academic_min_logic": "either",
+    "verification_status": "outdated_cycle",
+    "manual_checks": [
+      {
+        "text": "The form states applicants must not be receiving another scholarship.",
+        "critical": false
+      },
+      {
+        "text": "Eligible pass years and the income threshold are cycle-specific.",
+        "critical": false
+      }
+    ],
+    "last_verified": "2026-12-19",
+    "last_updated": "2026-12-20"
   },
   {
     "id": "sindh_school_education_scholarship_2026_27",
@@ -322,6 +443,21 @@
     "caveats": [
       "Not suitable for university/undergraduate applicants.",
       "Current cycle is closed based on SEF announcements."
-    ]
+    ],
+    "institution_categories": [
+      "Partner"
+    ],
+    "field_rule": {
+      "mode": "any"
+    },
+    "verification_status": "verified",
+    "manual_checks": [
+      {
+        "text": "Selection is tied to the relevant school-level intake and the programme test/criteria.",
+        "critical": false
+      }
+    ],
+    "last_verified": "2026-12-19",
+    "last_updated": "2026-12-20"
   }
 ]
