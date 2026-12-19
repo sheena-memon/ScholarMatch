@@ -1,0 +1,327 @@
+[
+  {
+    "id": "hec_need_based_undergraduate",
+    "name": "HEC Need-Based Scholarship Programme",
+    "provider": "Higher Education Commission (HEC), Pakistan",
+    "country": "Pakistan",
+    "level": [
+      "Undergraduate"
+    ],
+    "study_destination": [
+      "Pakistan"
+    ],
+    "fields": [
+      "All disciplines (subject to participating university decisions)"
+    ],
+    "nationality": [
+      "Pakistani"
+    ],
+    "domicile": [
+      "Any"
+    ],
+    "institution_type": [
+      "Public"
+    ],
+    "institution_rule": "Must be an HEC-selected participating public-sector university/DAI; confirm the exact institution with its Financial Aid Office.",
+    "academic_rule": "Must meet the university's admission requirements and be enrolled/admitted in an eligible undergraduate programme.",
+    "financial_need": true,
+    "min_cgpa": null,
+    "min_percentage": null,
+    "max_family_income": null,
+    "requires_ielts": false,
+    "requires_gre": false,
+    "documents": [
+      "HEC/institution scholarship application form",
+      "CNIC or B-form",
+      "Parent/guardian CNIC",
+      "Academic transcripts and certificates",
+      "Admission/enrolment proof",
+      "Family income certificate/affidavit and supporting evidence",
+      "Utility bills or other financial evidence if requested by the university"
+    ],
+    "funding": "Tuition support and a monthly stipend are described by HEC; exact package and award depend on university allocation and assessment.",
+    "deadline": null,
+    "availability": "Unconfirmed",
+    "deadline_note": "No universal national deadline is published on the general programme page. Ask the university Financial Aid Office for its current cycle.",
+    "official_url": "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/Eligibility-Criteria.aspx",
+    "application_url": "https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/How-To-Apply.aspx",
+    "source_checked": "2026-12-19",
+    "source_notes": "HEC says the programme is for undergraduate students at selected public-sector institutions; financial need is assessed by the university committee; self-finance admission is not eligible. Application is submitted to the university Financial Aid Office, not directly to HEC.",
+    "caveats": [
+      "Not every public university participates.",
+      "Financial need is assessed by the university; there is no universal income cutoff on the general HEC criteria page.",
+      "The website should not treat this preliminary match as an award guarantee."
+    ]
+  },
+  {
+    "id": "china_government_scholarship_2027_28",
+    "name": "Chinese Government Scholarship Programme 2027–28 (HEC Type-A nomination)",
+    "provider": "HEC / China Scholarship Council",
+    "country": "China",
+    "level": [
+      "Undergraduate",
+      "Master's",
+      "PhD"
+    ],
+    "study_destination": [
+      "China"
+    ],
+    "fields": [
+      "Multiple fields; see official advertisement and university catalogue"
+    ],
+    "nationality": [
+      "Pakistani"
+    ],
+    "domicile": [
+      "Any"
+    ],
+    "institution_type": [
+      "Any"
+    ],
+    "institution_rule": "Pakistani applicants apply through HEC nomination for Type-A; programme and university-specific conditions apply.",
+    "academic_rule": "Academic, age and language requirements vary by degree level and host university. Undergraduate applicants must take the China Scholastic Competency Assessment (CSCA).",
+    "financial_need": false,
+    "min_cgpa": null,
+    "min_percentage": null,
+    "max_family_income": null,
+    "requires_ielts": null,
+    "requires_gre": false,
+    "documents": [
+      "HEC online application",
+      "Chinese Government Scholarship Council application",
+      "Academic transcripts/certificates",
+      "Passport",
+      "Study plan or research proposal where required",
+      "Recommendation letters for relevant levels",
+      "CSCA result for undergraduate applicants",
+      "Language proficiency evidence if required by selected university"
+    ],
+    "funding": "Scholarship seats for study in Chinese universities; exact coverage and benefits must be checked in the official advertisement and CSC rules.",
+    "deadline": "2027-01-05",
+    "availability": "Open",
+    "deadline_note": "HEC portal deadline shown as 5 January 2027, 4:00 PM Pakistan Standard Time. Confirm immediately on the official page before applying.",
+    "official_url": "https://www.hec.gov.pk/Site/CGSP/default.aspx",
+    "application_url": "https://scholarship.hec.gov.pk/",
+    "source_checked": "2026-12-19",
+    "source_notes": "HEC's 2027–28 page states 61 seats (25 Bachelor's, 21 Master's, 15 PhD), HEC Type-A nomination, and a 5 January 2027 deadline. CSCA is mandatory for undergraduate applicants. Type-B/direct applicants follow a separate process.",
+    "caveats": [
+      "The deadline is close; always re-check the HEC page for extensions or changes.",
+      "Do not confuse HEC Type-A nomination with direct Type-B applications.",
+      "Age, language and programme requirements vary by level and university."
+    ]
+  },
+  {
+    "id": "usefp_fulbright_2027",
+    "name": "USEFP Fulbright Degree Programme (2027 cycle)",
+    "provider": "United States Educational Foundation in Pakistan (USEFP)",
+    "country": "United States",
+    "level": [
+      "Master's",
+      "PhD"
+    ],
+    "study_destination": [
+      "United States"
+    ],
+    "fields": [
+      "All except clinical medicine"
+    ],
+    "nationality": [
+      "Pakistani"
+    ],
+    "domicile": [
+      "Any"
+    ],
+    "institution_type": [
+      "Any"
+    ],
+    "institution_rule": "Graduate study at a US university; applicants must meet USEFP and university requirements.",
+    "academic_rule": "Master's: 16 years of formal education. PhD: 18 years of formal education. GRE General required; minimum 145 in each section stated by USEFP. TOEFL may be required for selected candidates.",
+    "financial_need": false,
+    "min_cgpa": null,
+    "min_percentage": null,
+    "max_family_income": null,
+    "requires_ielts": false,
+    "requires_gre": true,
+    "documents": [
+      "Online application",
+      "Three reference letters",
+      "GRE score report",
+      "Academic transcripts and grading-scale explanation",
+      "Study/research plans and other application materials"
+    ],
+    "funding": "Tuition, required textbooks, airfare, living stipend and health insurance, subject to programme terms and budget.",
+    "deadline": "2026-04-01",
+    "availability": "Closed",
+    "deadline_note": "The 2027 edition is closed according to the USEFP application portal. Watch USEFP for the next cycle announcement.",
+    "official_url": "https://usefp.org/scholarships/fulbright-degree.cfm",
+    "application_url": "https://applications.usefp.org/programs/fulbright/",
+    "source_checked": "2026-12-19",
+    "source_notes": "USEFP lists the 2027 programme as closed with 1 April 2026 deadline. Eligibility includes Pakistani citizenship, 16 years education for Master's or 18 for PhD; GRE required. Clinical medicine excluded.",
+    "caveats": [
+      "This record is for graduate study only.",
+      "The next cycle deadline is not yet confirmed in this record.",
+      "TOEFL is described by USEFP as required for selected candidates, not a universal initial application gate."
+    ]
+  },
+  {
+    "id": "daad_stem_masters_2027",
+    "name": "DAAD Study Scholarships for STEM Disciplines (2027/28 intake)",
+    "provider": "DAAD – German Academic Exchange Service",
+    "country": "Germany",
+    "level": [
+      "Master's"
+    ],
+    "study_destination": [
+      "Germany"
+    ],
+    "fields": [
+      "Mathematics",
+      "Computer Science",
+      "Natural Sciences",
+      "Engineering"
+    ],
+    "nationality": [
+      "Pakistan",
+      "Other eligible developing/emerging countries"
+    ],
+    "domicile": [
+      "Any"
+    ],
+    "institution_type": [
+      "Any"
+    ],
+    "institution_rule": "Full-time on-campus Master's at a state or state-recognised German university; programme must be tuition-free.",
+    "academic_rule": "Applicants must have completed a first degree recognised in Germany by the application deadline; already holding a Master's degree makes applicant ineligible.",
+    "financial_need": false,
+    "min_cgpa": null,
+    "min_percentage": null,
+    "max_family_income": null,
+    "requires_ielts": null,
+    "requires_gre": false,
+    "documents": [
+      "Bachelor's degree certificate and transcripts",
+      "CV",
+      "Motivation letter/study plan",
+      "Admission or application evidence as required",
+      "Language certificate required by chosen programme",
+      "Other DAAD application documents"
+    ],
+    "funding": "Monthly scholarship payment of €992, insurance contributions and possible travel allowance; 10–24 months depending on programme.",
+    "deadline": null,
+    "availability": "Unconfirmed",
+    "deadline_note": "The DAAD programme page specifies funding for winter semester 2027/28, but this record does not claim a Pakistan-specific deadline. Verify country eligibility and the application deadline in DAAD's database.",
+    "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57742130",
+    "application_url": "https://www.daad.de/en/studying-in-germany/scholarships/",
+    "source_checked": "2026-12-19",
+    "source_notes": "DAAD page updated 13 November 2026 describes STEM Master's funding for winter term 2027/28, first degree required, no existing Master's, tuition-free programme, €992/month, 10–24 months. Confirm Pakistan-specific eligibility in DAAD database.",
+    "caveats": [
+      "Pakistan eligibility must be confirmed in the DAAD country selector/database before applying.",
+      "Language requirements depend on the selected Master's programme.",
+      "Deadline not inferred or fabricated."
+    ]
+  },
+  {
+    "id": "peef_masters_2025_26",
+    "name": "PEEF Master's Level Scholarship (2025–26 cycle reference)",
+    "provider": "Punjab Educational Endowment Fund (PEEF)",
+    "country": "Pakistan",
+    "level": [
+      "Master's"
+    ],
+    "study_destination": [
+      "Pakistan"
+    ],
+    "fields": [
+      "Multiple fields; partner university rules apply"
+    ],
+    "nationality": [
+      "Pakistani"
+    ],
+    "domicile": [
+      "Punjab"
+    ],
+    "institution_type": [
+      "Partner universities"
+    ],
+    "institution_rule": "Full-time admission in a PEEF partner university/DAI in the relevant academic year.",
+    "academic_rule": "The 2025–26 form states at least 60% marks or CGPA 2.5 in the qualifying graduation examination; cycle-specific pass-year rules apply.",
+    "financial_need": true,
+    "min_cgpa": 2.5,
+    "min_percentage": 60,
+    "max_family_income": 60000,
+    "requires_ielts": false,
+    "requires_gre": false,
+    "documents": [
+      "PEEF application form",
+      "Punjab domicile",
+      "Graduation transcript/degree",
+      "Current Master's admission/enrolment proof",
+      "Parent/guardian income affidavit",
+      "CNIC",
+      "Special-quota evidence where applicable"
+    ],
+    "funding": "Scholarship support; award details depend on PEEF scheme and partner institution.",
+    "deadline": null,
+    "availability": "Unconfirmed",
+    "deadline_note": "The available official form is for 2025–26 and is not evidence that applications are currently open for 2026–27.",
+    "official_url": "https://peef.org.pk/system/files/ScholarshipForm2025.pdf",
+    "application_url": "https://www.student.peef.org.pk/",
+    "source_checked": "2026-12-19",
+    "source_notes": "Official PEEF 2025–26 Master's form states Punjab domicile, 60% or CGPA 2.5, full-time partner university admission, monthly parental income up to Rs 60,000, and not receiving another scholarship. This is a past-cycle reference only.",
+    "caveats": [
+      "Do not present 2025–26 criteria as current until PEEF publishes the new cycle.",
+      "The income threshold and eligible pass years are cycle-specific.",
+      "PEEF has multiple schemes; this record covers only the Master's Level 2025–26 form."
+    ]
+  },
+  {
+    "id": "sindh_school_education_scholarship_2026_27",
+    "name": "Sindh School Education Scholarship Programme (SSESP) 2026–27",
+    "provider": "Sindh Education Foundation, Government of Sindh",
+    "country": "Pakistan",
+    "level": [
+      "Secondary",
+      "Higher Secondary"
+    ],
+    "study_destination": [
+      "Pakistan"
+    ],
+    "fields": [
+      "General education"
+    ],
+    "nationality": [
+      "Pakistani"
+    ],
+    "domicile": [
+      "Sindh"
+    ],
+    "institution_type": [
+      "Eligible school/partner institutions"
+    ],
+    "institution_rule": "Programme is for school-level education through SEF partner institutions; not a university scholarship.",
+    "academic_rule": "Selection and eligibility are tied to the relevant school-level intake and programme test/criteria.",
+    "financial_need": false,
+    "min_cgpa": null,
+    "min_percentage": null,
+    "max_family_income": null,
+    "requires_ielts": false,
+    "requires_gre": false,
+    "documents": [
+      "School academic records",
+      "Identity and domicile/residency evidence as requested",
+      "Application and test documents specified by SEF"
+    ],
+    "funding": "Fully funded school-level scholarship opportunity; exact support is described by SEF programme documents.",
+    "deadline": "2026-02-25",
+    "availability": "Closed",
+    "deadline_note": "SEF announcements show the 2026–27 application result has been announced; the Class VIII intake deadline was 25 February 2026.",
+    "official_url": "https://www.sef.org.pk/scholarship",
+    "application_url": "https://sef.org.pk/ssesp/apply",
+    "source_checked": "2026-12-19",
+    "source_notes": "SEF describes SSESP as a fully funded scholarship for talented Sindh students for post-primary through higher-secondary education. Its current site says 2026–27 results announced and lists the Class VIII application deadline as 25 February 2026.",
+    "caveats": [
+      "Not suitable for university/undergraduate applicants.",
+      "Current cycle is closed based on SEF announcements."
+    ]
+  }
+]
