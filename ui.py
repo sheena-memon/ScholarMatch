@@ -135,6 +135,9 @@ details.sm-more>summary{cursor:pointer;font-weight:600;color:var(--pine);padding
 .sm-more-body .full{grid-column:1/-1;}
 .sm-src{color:var(--muted);}
 
+.sm-ai-badge{display:inline-block;background:var(--pine-tint);color:var(--pine-dark);border:1px solid var(--ok-line);border-radius:999px;padding:.1rem .7rem;font-size:.8rem;font-weight:600;}
+.sm-ai-note{color:var(--muted);font-size:.85rem;margin:.4rem 0 .9rem;line-height:1.45;}
+
 @media (max-width:720px){
   .sm-tiles{grid-template-columns:repeat(2,1fr);}
   .sm-row{grid-template-columns:1fr;}

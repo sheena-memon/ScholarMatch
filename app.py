@@ -1,8 +1,12 @@
 """ScholarMatch PK - Streamlit app (UI only; rules live in matching.py)."""
 from __future__ import annotations
 
+import json
+from dataclasses import asdict
+
 import streamlit as st
 
+import ai_guidance
 from data_loader import load_monitor_flags, load_scholarships, parse_date
 from matching import (ANY_DESTINATION, DOMICILE_UNKNOWN, Profile, UNLIKELY, POTENTIAL, VERIFY,
                       evaluate_all, sort_results, validate_profile)
@@ -60,6 +64,7 @@ def render_about(records, last_run):
         '<li>Scholarship details are collected from official provider sources, and each record shows when it was checked.</li>'
         '<li>Everything sits in one structured database, and matching follows fixed eligibility rules. No AI model decides eligibility.</li>'
         f'<li>{monitoring} A changed page is flagged for a person to review; records are never rewritten automatically.</li>'
+        '<li>Optional AI Scholarship Guidance explains your results in plain language. It is written by an AI model from the database and never decides eligibility.</li>'
         '<li>Always confirm deadlines and requirements on the official scholarship page before you apply.</li>'
         f'</ul></div>', unsafe_allow_html=True)
 
@@ -165,6 +170,94 @@ def render_profile_form():
         go("results")
 
 
+# ------------------------------------------------------------ AI guidance
+# Optional feature. It only explains results the rule-based engine already
+# produced, and it runs only when a student clicks a button.
+
+AI_NOTE = ("This guidance was written by an AI model (Groq) from the scholarship record and your match result above. "
+           "It can make mistakes and does not decide eligibility. Check the official scholarship page before you apply.")
+AI_SEND_NOTE = "Clicking the button sends your profile details and this scholarship's record to Groq's AI service."
+
+
+def _ai_state():
+    st.session_state.setdefault("ai_cache", {})
+    st.session_state.setdefault("ai_calls", 0)
+    st.session_state.setdefault("qa_history", [])
+
+
+def _profile_key(profile: Profile) -> str:
+    return json.dumps(asdict(profile), sort_keys=True)
+
+
+def _ai_budget_left() -> bool:
+    return st.session_state["ai_calls"] < ai_guidance.MAX_CALLS_PER_SESSION
+
+
+def _show_ai_text(text: str):
+    st.markdown('<span class="sm-ai-badge">AI-generated guidance</span>', unsafe_allow_html=True)
+    st.markdown(f'<p class="sm-ai-note">{e(AI_NOTE)}</p>', unsafe_allow_html=True)
+    st.markdown(text)  # no unsafe_allow_html: model output cannot inject HTML
+
+
+def render_ai_panel(profile: Profile, r, ready: bool):
+    sid = r.scholarship["id"]
+    key = (sid, _profile_key(profile))
+    cache = st.session_state["ai_cache"]
+    with st.expander("AI Scholarship Guidance"):
+        if not ready:
+            st.info(ai_guidance.UNAVAILABLE_MESSAGE)
+            return
+        if key not in cache:
+            st.caption("Get a personalised explanation, what to check, an application checklist and a plain-language summary. " + AI_SEND_NOTE)
+            if st.button("Generate AI guidance", key=f"ai_{sid}"):
+                if not _ai_budget_left():
+                    st.warning("You have reached the AI guidance limit for this session. Reload the page to start a new session.")
+                else:
+                    with st.spinner("Writing your guidance..."):
+                        result = ai_guidance.guidance_for(profile, r)
+                    st.session_state["ai_calls"] += 1
+                    if result.ok:
+                        cache[key] = result.text
+                    else:
+                        st.warning(result.message)
+        if key in cache:
+            _show_ai_text(cache[key])
+
+
+def render_qa(profile: Profile, results, ready: bool):
+    st.markdown('<div class="sm-section"><h2>Ask about these scholarships</h2>'
+                '<p class="sm-sub">Ask a question and get an answer based on the scholarship records in the database.</p></div>',
+                unsafe_allow_html=True)
+    if not ready:
+        st.info(ai_guidance.UNAVAILABLE_MESSAGE)
+        return
+    by_name = {r.scholarship["name"]: r for r in results}
+    with st.form("qa_form"):
+        scope = st.selectbox("Which scholarship?", ["All scholarships"] + list(by_name))
+        question = st.text_area("Your question", max_chars=ai_guidance.MAX_QUESTION_CHARS, height=90,
+                                placeholder="For example: Which of these need an English test?")
+        st.caption("Your question, your profile details and the scholarship records are sent to Groq's AI service.")
+        asked = st.form_submit_button("Ask")
+    if asked:
+        if not question.strip():
+            st.warning("Type a question first.")
+        elif not _ai_budget_left():
+            st.warning("You have reached the AI guidance limit for this session. Reload the page to start a new session.")
+        else:
+            scope_results = list(by_name.values()) if scope == "All scholarships" else [by_name[scope]]
+            with st.spinner("Looking through the scholarship records..."):
+                result = ai_guidance.answer_question(profile, scope_results, question)
+            st.session_state["ai_calls"] += 1
+            if result.ok:
+                st.session_state["qa_history"].append((scope, question.strip(), result.text))
+            else:
+                st.warning(result.message)
+    for scope, q, a in reversed(st.session_state["qa_history"][-5:]):
+        with st.container(border=True):
+            st.markdown(f"**You asked** ({scope}): {q}".replace("<", "&lt;"))
+            _show_ai_text(a)
+
+
 def profile_chips(p: Profile) -> list[str]:
     chips = [p.nationality, p.level, p.destination, p.field]
     if p.domicile != DOMICILE_UNKNOWN:
@@ -211,8 +304,12 @@ def render_results(records, last_run, flagged):
     st.caption(f"Showing {len(shown)} of {len(results)} scholarships. Results are ordered by how well they fit your profile, not by prestige or chance of winning.")
     if not shown:
         st.markdown('<div class="sm-empty">No scholarships match these filters. Clear a filter to see more.</div>', unsafe_allow_html=True)
+    _ai_state()
+    ai_ready = ai_guidance.is_available()
     for r in shown:
         st.markdown(card_html(r, source_changed=r.scholarship["id"] in flagged), unsafe_allow_html=True)
+        render_ai_panel(profile, r, ai_ready)
+    render_qa(profile, results, ai_ready)
     st.caption("A match is a preliminary comparison with published rules. The scholarship provider makes the final decision.")
     with st.expander("How ScholarMatch PK works and about the data"):
         render_about(records, last_run)
